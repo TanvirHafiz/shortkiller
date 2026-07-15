@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Shortkiller",
+  "version": "1.0.0",
+  "description": "Removes all YouTube Shorts and redirects the Shorts player to the normal video player.",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["storage"],
+  "host_permissions": [],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": ["src/redirect.js", "src/hide.js"],
+      "css": ["src/shortkiller.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  }
+}

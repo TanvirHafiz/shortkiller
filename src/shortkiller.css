@@ -1,0 +1,75 @@
+/* =========================================================================
+   Shortkiller — all rules disabled when <html> has class "sk-disabled"
+   Hiding only; never structural. Scoped :has() to bound cost & avoid FPs.
+   ========================================================================= */
+
+/* ---- 1. Home / Subscriptions: dedicated Shorts shelves -------------------
+   Attribute-scoped ONLY. Do NOT hide bare ytd-rich-shelf-renderer — that is
+   also community posts / "Breaking news" etc. (false-positive guard). */
+html:not(.sk-disabled) ytd-rich-shelf-renderer[is-shorts],
+html:not(.sk-disabled) ytd-rich-shelf-renderer[shelf-style="shorts"],
+html:not(.sk-disabled) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+/* New view-model shelf variants */
+html:not(.sk-disabled) grid-shelf-view-model:has(a[href^="/shorts/"]),
+html:not(.sk-disabled) ytd-rich-section-renderer:has(grid-shelf-view-model a[href^="/shorts/"]) {
+  display: none !important;
+}
+
+/* ---- 2. Search results / related / any reel shelf ------------------------ */
+html:not(.sk-disabled) ytd-reel-shelf-renderer,
+html:not(.sk-disabled) ytm-reel-shelf-renderer {
+  display: none !important;
+}
+
+/* ---- 3. Individual Shorts items (reel items + view-model lockups) -------- */
+html:not(.sk-disabled) ytd-reel-item-renderer,
+html:not(.sk-disabled) ytm-reel-item-renderer,
+html:not(.sk-disabled) shorts-lockup-view-model,
+html:not(.sk-disabled) ytm-shorts-lockup-view-model-v2 {
+  display: none !important;
+}
+
+/* ---- 4. Shorts inside standard video renderers (search / related) --------
+   The card's OWN thumbnail link points to /shorts/. Scoped so a /shorts URL
+   merely mentioned elsewhere cannot trigger a hide. */
+html:not(.sk-disabled) ytd-video-renderer:has(a#thumbnail[href^="/shorts/"]),
+html:not(.sk-disabled) ytd-video-renderer:has(ytd-thumbnail a[href^="/shorts/"]),
+html:not(.sk-disabled) ytd-grid-video-renderer:has(a#thumbnail[href^="/shorts/"]),
+html:not(.sk-disabled) ytd-rich-item-renderer:has(a#thumbnail[href^="/shorts/"]),
+html:not(.sk-disabled) ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model-v2),
+html:not(.sk-disabled) ytd-rich-item-renderer:has(shorts-lockup-view-model),
+html:not(.sk-disabled) ytd-compact-video-renderer:has(a[href^="/shorts/"]) {
+  display: none !important;
+}
+
+/* ---- 5. Notifications menu entries linking to a Short -------------------- */
+html:not(.sk-disabled) ytd-notification-renderer:has(a[href^="/shorts/"]) {
+  display: none !important;
+}
+
+/* ---- 6. Sidebar / mini-guide "Shorts" nav entry -------------------------
+   Guide entry href is exactly "/shorts". Text fallback handled in JS (§6). */
+html:not(.sk-disabled) ytd-guide-entry-renderer:has(a[href="/shorts"]),
+html:not(.sk-disabled) ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html:not(.sk-disabled) ytd-mini-guide-entry-renderer:has(a[href="/shorts"]),
+html:not(.sk-disabled) ytd-mini-guide-entry-renderer[aria-label="Shorts"] {
+  display: none !important;
+}
+
+/* ---- 7. Channel "Shorts" tab -------------------------------------------
+   Tab link ends with /shorts. Text-based fallback also in JS (§6). */
+html:not(.sk-disabled) tp-yt-paper-tab:has(a[href$="/shorts"]),
+html:not(.sk-disabled) yt-tab-shape:has(a[href$="/shorts"]) {
+  display: none !important;
+}
+
+/* ---- 8. Pivot bar (mobile web) Shorts button ---------------------------- */
+html:not(.sk-disabled) ytm-pivot-bar-item-renderer:has(a[href^="/shorts"]) {
+  display: none !important;
+}
+
+/* ---- 9. Safety net: last-resort hide of any lockup that is purely a Short
+   Kept narrow: only the lockup component itself, never its ancestors. */
+html:not(.sk-disabled) a[href^="/shorts/"] > ytm-shorts-lockup-view-model-v2 {
+  display: none !important;
+}
