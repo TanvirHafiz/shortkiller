@@ -54,10 +54,8 @@ refresh icon on the Shortkiller card at `chrome://extensions`.
 
 ### Option B — Guided installer (easiest for non-technical family members)
 
-If this repo has a [Release](../../releases) with a
-`shortkiller-installer-*.zip` attached:
-
-1. Download and extract that zip.
+1. Download [`dist/shortkiller-installer-v1.0.0.zip`](dist/shortkiller-installer-v1.0.0.zip)
+   (click it, then the **Download raw file** button) and extract it.
 2. Double-click `INSTALL.bat`.
 3. It copies the extension to `%LOCALAPPDATA%\Shortkiller`, copies that
    path to your clipboard, and opens `chrome://extensions` for you.
